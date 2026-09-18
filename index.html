@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Arshit Gautam — Creative Developer & Designer</title>
+  <meta name="description" content="Arshit Gautam designs and engineers immersive, liquid-fast web experiences in pure HTML, CSS and JavaScript. Selected work, skills, resume, interactive sandbox, and contact.">
+  <meta name="theme-color" content="#060608">
+  <link rel="canonical" href="https://arshitgautam.dev">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arshitgautam.dev">
+  <meta property="og:title" content="Arshit Gautam — Creative Developer & Designer">
+  <meta property="og:description" content="Immersive web experiences built with the raw web — no frameworks, just craft.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arshit Gautam — Creative Developer">
+  <meta name="twitter:description" content="Immersive web experiences built with the raw web — no frameworks, just craft.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caacupe+One&family=Slabo+13px&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Arshit Gautam",
+    "jobTitle": "Creative Developer & Designer",
+    "url": "https://arshitgautam.dev",
+    "knowsAbout": ["HTML", "CSS", "JavaScript", "UI Design", "Web Animation", "Accessibility"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-word">ARSHIT&nbsp;GAUTAM</span>
+      <span class="loader-bar"><span class="loader-bar-fill"></span></span>
+    </div>
+  </div>
+
+  
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  
+  <div class="progress" aria-hidden="true"></div>
+
+  
+  <div class="toasts" role="status" aria-live="polite"></div>
+
+  
+  <div class="lens" id="lens" aria-hidden="true"><div class="lens-content"></div></div>
+
+  
+  <header class="nav-shell">
+    <nav class="nav glass" id="site-nav" aria-label="Primary">
+      <a class="nav-logo" href="#home" aria-label="Arshit Gautam — home">
+        <span class="nav-logo-orb" aria-hidden="true"></span>
+        <span class="nav-logo-text">AG</span>
+      </a>
+      <ul class="nav-list" id="nav-list">
+        <li><a class="nav-link" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#projects">Work</a></li>
+        <li><a class="nav-link" href="#resume">Timeline</a></li>
+        <li><a class="nav-link" href="#sandbox">Sandbox</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <span class="nav-pill" aria-hidden="true"></span>
+      <button class="perf-toggle-btn" id="perf-toggle-btn" type="button" aria-label="Toggle performance mode" title="Toggle performance mode">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <span class="btn-label">Perf</span>
+      </button>
+      <button class="cmd-shortcut-tag" id="cmd-trigger-btn" type="button" aria-label="Open command palette (Ctrl+K)" title="Press Ctrl+K">
+        Ctrl&nbsp;K
+      </button>
+      <a class="btn btn-primary btn-nav" href="#contact" data-magnetic data-ripple>
+        <span class="btn-label">Hire me</span>
+      </a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
+    </nav>
+  </header>
+
+  
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#resume">Timeline</a></li>
+        <li><a href="#sandbox">Sandbox</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button class="perf-toggle-btn" id="mobile-perf-toggle-btn" type="button" style="flex:1;justify-content:center;">⚡ Performance Mode</button>
+      </div>
+      <a class="btn btn-primary" href="#contact" style="margin-top:14px;">Hire me</a>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    
+    <section class="hero" id="home">
+      <div class="hero-inner" data-parallax="0.07">
+        <p class="status-chip glass" data-hero>
+          <span class="status-dot" aria-hidden="true"></span>
+          Available for select projects
+        </p>
+
+        <div class="magnify-zone" data-magnify data-hero>
+          <p class="hero-eyebrow slabo-13px-regular">Creative Developer <span class="eyebrow-sep">·</span> Designer <span class="eyebrow-sep">·</span> Engineer</p>
+          <h1 class="display-title hero-title caacupe-one-regular">
+            <span class="hero-line">ARSHIT</span>
+            <span class="hero-line hero-line--ghost">GAUTAM</span>
+          </h1>
+        </div>
+
+        <p class="hero-sub slabo-13px-regular" data-hero>
+          I design and engineer immersive web experiences — interfaces with weight,
+          light and motion, built with nothing but the raw web.
+        </p>
+
+        <div class="hero-cta" data-hero>
+          <a class="btn btn-primary" href="#projects" data-magnetic data-ripple>
+            <span class="btn-label">View my work</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact" data-magnetic data-ripple>
+            <span class="btn-label">Get in touch</span>
+          </a>
+        </div>
+
+        <p class="hero-hint slabo-13px-regular" data-hero>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          Drag the bubbles · move your cursor through the field · click anywhere
+        </p>
+      </div>
+
+      
+      <div class="bubble-field" aria-hidden="true">
+        <div class="bubble-anchor" style="--ax: 8%; --ay: 18%;">
+          <div class="bubble" data-bubble style="--size: 170px;"></div>
+        </div>
+        <div class="bubble-anchor" style="--ax: 16%; --ay: 62%;">
+          <div class="bubble" data-bubble style="--size: 92px;"></div>
+        </div>
+        <div class="bubble-anchor" style="--ax: 2%; --ay: 40%;">
+          <div class="bubble" data-bubble style="--size: 56px;"></div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" data-hero>
+        <span class="scroll-cue-mouse" aria-hidden="true"><span class="scroll-cue-wheel"></span></span>
+        <span class="slabo-13px-regular">Scroll to explore</span>
+      </a>
+    </section>
+
+    
+    <section class="section about" id="about">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow slabo-13px-regular"><span class="eyebrow-num">01</span>About me</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <h2 class="section-title caacupe-one-regular" data-split>
+            Design that behaves like matter.
+          </h2>
+          <p class="manifesto slabo-13px-regular" data-split>
+            I'm Arshit — a developer who thinks like a designer, and a designer who ships
+            like an engineer. I craft interfaces where light, motion and physics make
+            software feel tangible.
+          </p>
+          <p class="section-body slabo-13px-regular" data-reveal>
+            My work lives at the intersection of engineering precision and visual storytelling.
+            I hand-build every interaction — no frameworks, no shortcuts — because I believe
+            the distance between good and unforgettable is measured in milliseconds and micro-details.
+          </p>
+
+          <ul class="about-facts slabo-13px-regular" data-reveal style="--i:1">
+            <li><span class="fact-key">Focus</span><span class="fact-val">Interactive experiences, design engineering</span></li>
+            <li><span class="fact-key">Stack</span><span class="fact-val">HTML · CSS · JavaScript — the whole platform</span></li>
+            <li><span class="fact-key">Based</span><span class="fact-val">India, working worldwide</span></li>
+            <li><span class="fact-key">Status</span><span class="fact-val">Open to freelance &amp; full-time</span></li>
+          </ul>
+        </div>
+
+        <aside class="about-portrait" data-parallax="0.045">
+          <div class="portrait-card glass" data-tilt>
+            <div class="portrait-ring" aria-hidden="true"></div>
+            <div class="portrait-ring portrait-ring--slow" aria-hidden="true"></div>
+            <span class="portrait-monogram caacupe-one-regular" aria-hidden="true">AG</span>
+            <span class="portrait-caption slabo-13px-regular">Arshit Gautam — design engineer</span>
+          </div>
+
+          <div class="stats glass">
+            <div class="stat" data-stat-key="years_crafting">
+              <span class="stat-num caacupe-one-regular"><span data-count="1" data-dyn-count="years_crafting">0</span><span data-dyn-suffix="years_crafting">+</span></span>
+              <span class="stat-label slabo-13px-regular" data-dyn-label="years_crafting">Years crafting</span>
+            </div>
+            <div class="stat" data-stat-key="projects_shipped">
+              <span class="stat-num caacupe-one-regular"><span data-count="4" data-dyn-count="projects_shipped">0</span><span data-dyn-suffix="projects_shipped"></span></span>
+              <span class="stat-label slabo-13px-regular" data-dyn-label="projects_shipped">Projects shipped</span>
+            </div>
+            <div class="stat" data-stat-key="happy_clients">
+              <span class="stat-num caacupe-one-regular"><span data-count="2" data-dyn-count="happy_clients">0</span><span data-dyn-suffix="happy_clients"></span></span>
+              <span class="stat-label slabo-13px-regular" data-dyn-label="happy_clients">Happy clients</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    
+    <section class="section skills" id="skills">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow slabo-13px-regular"><span class="eyebrow-num">02</span>Skills</p>
+        <h2 class="section-title caacupe-one-regular" data-split>A full stack of craft.</h2>
+        <p class="section-sub slabo-13px-regular" data-reveal>
+          Depth where it matters, breadth where it counts. Every bar below is earned,
+          not aspirational.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card glass" data-tilt data-reveal style="--i:0">
+          <header class="skill-card-head">
+            <span class="skill-glyph" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"/></svg>
+            </span>
+            <h3 class="skill-title caacupe-one-regular">Engineering</h3>
+          </header>
+          <ul class="skill-bars">
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">JavaScript (ES2024)</span><span class="bar-pct slabo-13px-regular">75</span></span><span class="bar-track"><span class="bar-fill" data-level="75"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">CSS Architecture</span><span class="bar-pct slabo-13px-regular">45</span></span><span class="bar-track"><span class="bar-fill" data-level="45"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">HTML / Semantics</span><span class="bar-pct slabo-13px-regular">82</span></span><span class="bar-track"><span class="bar-fill" data-level="82"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">TypeScript</span><span class="bar-pct slabo-13px-regular">65</span></span><span class="bar-track"><span class="bar-fill" data-level="65"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">Node.js</span><span class="bar-pct slabo-13px-regular">55</span></span><span class="bar-track"><span class="bar-fill" data-level="55"></span></span></li>
+          </ul>
+        </article>
+
+        <article class="skill-card glass" data-tilt data-reveal style="--i:1">
+          <header class="skill-card-head">
+            <span class="skill-glyph" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/></svg>
+            </span>
+            <h3 class="skill-title caacupe-one-regular">Interactive Craft</h3>
+          </header>
+          <ul class="skill-bars">
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">Animation &amp; Motion</span><span class="bar-pct slabo-13px-regular">70</span></span><span class="bar-track"><span class="bar-fill" data-level="70"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">Canvas &amp; SVG</span><span class="bar-pct slabo-13px-regular">68</span></span><span class="bar-track"><span class="bar-fill" data-level="68"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">Accessibility (WCAG)</span><span class="bar-pct slabo-13px-regular">62</span></span><span class="bar-track"><span class="bar-fill" data-level="62"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">Performance</span><span class="bar-pct slabo-13px-regular">65</span></span><span class="bar-track"><span class="bar-fill" data-level="65"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">WebGL / Shaders</span><span class="bar-pct slabo-13px-regular">45</span></span><span class="bar-track"><span class="bar-fill" data-level="45"></span></span></li>
+          </ul>
+        </article>
+
+        <article class="skill-card glass" data-tilt data-reveal style="--i:2">
+          <header class="skill-card-head">
+            <span class="skill-glyph" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </span>
+            <h3 class="skill-title caacupe-one-regular">Design</h3>
+          </header>
+          <ul class="skill-bars">
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">UI / Visual Design</span><span class="bar-pct slabo-13px-regular">68</span></span><span class="bar-track"><span class="bar-fill" data-level="68"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">Figma &amp; Prototyping</span><span class="bar-pct slabo-13px-regular">62</span></span><span class="bar-track"><span class="bar-fill" data-level="62"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">Design Systems</span><span class="bar-pct slabo-13px-regular">58</span></span><span class="bar-track"><span class="bar-fill" data-level="58"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">Typography</span><span class="bar-pct slabo-13px-regular">70</span></span><span class="bar-track"><span class="bar-fill" data-level="70"></span></span></li>
+            <li class="bar"><span class="bar-row"><span class="bar-name slabo-13px-regular">Motion Design</span><span class="bar-pct slabo-13px-regular">55</span></span><span class="bar-track"><span class="bar-fill" data-level="55"></span></span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="tools-marquee" data-reveal aria-label="Tools I use daily">
+        <div class="marquee-track">
+          <span class="marquee-seq slabo-13px-regular">Figma <i>·</i> VS Code <i>·</i> Git &amp; GitHub <i>·</i> Canvas API <i>·</i> Web Audio <i>·</i> Blender <i>·</i> After Effects <i>·</i> Vite <i>·</i> Notion <i>·</i> Chrome DevTools <i>·</i> </span>
+          <span class="marquee-seq slabo-13px-regular" aria-hidden="true">Figma <i>·</i> VS Code <i>·</i> Git &amp; GitHub <i>·</i> Canvas API <i>·</i> Web Audio <i>·</i> Blender <i>·</i> After Effects <i>·</i> Vite <i>·</i> Notion <i>·</i> Chrome DevTools <i>·</i> </span>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="projects" id="projects" data-pin>
+      <div class="pin-stage" data-pin-stage>
+        <div class="section-head projects-head">
+          <p class="eyebrow slabo-13px-regular"><span class="eyebrow-num">03</span>Selected work</p>
+          <h2 class="section-title caacupe-one-regular">Work with a pulse.</h2>
+          <div class="project-filters" role="tablist" aria-label="Filter projects">
+            <button class="project-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="project-filter-btn" data-filter="web" role="tab" aria-selected="false">Web</button>
+            <button class="project-filter-btn" data-filter="apps" role="tab" aria-selected="false">Apps</button>
+            <button class="project-filter-btn" data-filter="ui-ux" role="tab" aria-selected="false">UI/UX</button>
+            <button class="project-filter-btn" data-filter="experiments" role="tab" aria-selected="false">Experiments</button>
+            <button class="project-filter-btn" data-filter="other" role="tab" aria-selected="false">Other</button>
+          </div>
+        </div>
+
+        <div class="pin-track" data-pin-track>
+          <article class="project-card glass" data-category="apps" data-project-id="cricscore-pro" tabindex="0" role="button" aria-label="View Cricscore Pro case study">
+            <span class="project-index caacupe-one-regular" aria-hidden="true">01</span>
+            <div class="project-body">
+              <p class="project-year slabo-13px-regular">2026</p>
+              <h3 class="project-title caacupe-one-regular">Cricscore Pro</h3>
+              <p class="project-desc slabo-13px-regular">
+                A cricket scoring and match-management project focused on fast
+                score entry, player profiles, teams, tournaments, and live match data.
+              </p>
+              <ul class="project-tags slabo-13px-regular" aria-label="Technologies">
+                <li>Web App</li><li>JavaScript</li><li>Local Storage</li>
+              </ul>
+              <button class="project-link slabo-13px-regular" type="button" data-open-project="cricscore-pro">
+                View case study
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-category="web" data-project-id="satyasetu" tabindex="0" role="button" aria-label="View SatyaSetu case study">
+            <span class="project-index caacupe-one-regular" aria-hidden="true">02</span>
+            <div class="project-body">
+              <p class="project-year slabo-13px-regular">2026</p>
+              <h3 class="project-title caacupe-one-regular">SatyaSetu</h3>
+              <p class="project-desc slabo-13px-regular">
+                A web project built around a clean, accessible interface and
+                practical information delivery, with a strong focus on responsive UI.
+              </p>
+              <ul class="project-tags slabo-13px-regular" aria-label="Technologies">
+                <li>Web Design</li><li>Responsive UI</li><li>JavaScript</li>
+              </ul>
+              <button class="project-link slabo-13px-regular" type="button" data-open-project="satyasetu">
+                View case study
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-category="web" data-project-id="moviebox" tabindex="0" role="button" aria-label="View MovieBox case study">
+            <span class="project-index caacupe-one-regular" aria-hidden="true">03</span>
+            <div class="project-body">
+              <p class="project-year slabo-13px-regular">2026</p>
+              <h3 class="project-title caacupe-one-regular">MovieBox</h3>
+              <p class="project-desc slabo-13px-regular">
+                A movie-discovery web project using external movie data to create
+                a modern browsing experience with search, details, and responsive layouts.
+              </p>
+              <ul class="project-tags slabo-13px-regular" aria-label="Technologies">
+                <li>API Integration</li><li>Responsive UI</li><li>JavaScript</li>
+              </ul>
+              <button class="project-link slabo-13px-regular" type="button" data-open-project="moviebox">
+                View case study
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-category="ui-ux" data-project-id="gameshub" tabindex="0" role="button" aria-label="View GamesHUB case study">
+            <span class="project-index caacupe-one-regular" aria-hidden="true">04</span>
+            <div class="project-body">
+              <p class="project-year slabo-13px-regular">2026</p>
+              <h3 class="project-title caacupe-one-regular">GamesHUB</h3>
+              <p class="project-desc slabo-13px-regular">
+                A gaming-focused web interface exploring search, game discovery,
+                responsive layouts, and a premium glass-inspired visual system.
+              </p>
+              <ul class="project-tags slabo-13px-regular" aria-label="Technologies">
+                <li>UI Design</li><li>Responsive</li><li>JavaScript</li>
+              </ul>
+              <button class="project-link slabo-13px-regular" type="button" data-open-project="gameshub">
+                View case study
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-category="apps" data-project-id="a-invoice" tabindex="0" role="button" aria-label="View A-invoice case study">
+            <span class="project-index caacupe-one-regular" aria-hidden="true">05</span>
+            <div class="project-body">
+              <p class="project-year slabo-13px-regular">2026</p>
+              <h3 class="project-title caacupe-one-regular">A-invoice</h3>
+              <p class="project-desc slabo-13px-regular">
+                An invoice and business-tool concept exploring authentication,
+                cloud data, AI-assisted features, and a simple plan-based experience.
+              </p>
+              <ul class="project-tags slabo-13px-regular" aria-label="Technologies">
+                <li>Firebase</li><li>AI Features</li><li>Web App</li>
+              </ul>
+              <button class="project-link slabo-13px-regular" type="button" data-open-project="a-invoice">
+                View case study
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-category="apps" data-project-id="soundbox" tabindex="0" role="button" aria-label="View SoundBox case study">
+            <span class="project-index caacupe-one-regular" aria-hidden="true">06</span>
+            <div class="project-body">
+              <p class="project-year slabo-13px-regular">2026</p>
+              <h3 class="project-title caacupe-one-regular">SoundBox</h3>
+              <p class="project-desc slabo-13px-regular">
+                A music-focused application concept exploring playlists, user
+                accounts, cloud-backed data, and a polished media-first interface.
+              </p>
+              <ul class="project-tags slabo-13px-regular" aria-label="Technologies">
+                <li>Firebase</li><li>Music UI</li><li>Android + Web</li>
+              </ul>
+              <button class="project-link slabo-13px-regular" type="button" data-open-project="soundbox">
+                View case study
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <div class="project-end">
+            <p class="project-end-title caacupe-one-regular">Next: your project?</p>
+            <a class="btn btn-primary" href="#contact" data-ripple><span class="btn-label">Start a conversation</span></a>
+          </div>
+        </div>
+
+        <p class="pin-hint slabo-13px-regular" aria-hidden="true">Keep scrolling — the gallery moves sideways</p>
+      </div>
+    </section>
+
+    
+    <section class="section resume" id="resume">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow slabo-13px-regular"><span class="eyebrow-num">04</span>Resume</p>
+        <h2 class="section-title caacupe-one-regular" data-split>The path so far.</h2>
+      </div>
+
+      <div class="timeline" data-timeline>
+        <span class="timeline-line" aria-hidden="true"><span class="timeline-line-fill"></span></span>
+
+        <ol class="timeline-list">
+          <li class="timeline-item" data-reveal style="--i:0">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-card glass">
+              <p class="timeline-when slabo-13px-regular">September 2026</p>
+              <h3 class="timeline-role caacupe-one-regular">Exploring New Opportunities</h3>
+              <p class="section-body slabo-13px-regular">
+                Continuing to build projects, improve my development skills, and
+                look for opportunities where I can learn, contribute, and grow.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-reveal style="--i:1">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-card glass">
+              <p class="timeline-when slabo-13px-regular">August 2026</p>
+              <h3 class="timeline-role caacupe-one-regular">Building Real Projects</h3>
+              <p class="section-body slabo-13px-regular">
+                Started turning ideas into complete projects, experimenting with
+                modern web development, UI design, APIs, databases, and AI tools.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-reveal style="--i:2">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-card glass">
+              <p class="timeline-when slabo-13px-regular">July 2026</p>
+              <h3 class="timeline-role caacupe-one-regular">Started My Development Journey</h3>
+              <p class="section-body slabo-13px-regular">
+                Began seriously exploring programming and web development,
+                learning the fundamentals and building my first small projects.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-reveal style="--i:3">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-card glass">
+              <p class="timeline-when slabo-13px-regular">2026</p>
+              <h3 class="timeline-role caacupe-one-regular">The Beginning</h3>
+              <p class="section-body slabo-13px-regular">
+                Took my first steps into development with curiosity and a goal
+                to turn ideas into useful digital experiences.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="resume-actions" data-reveal>
+        <button class="btn btn-primary" type="button" data-cv data-magnetic data-ripple>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span class="btn-label">Download CV</span>
+        </button>
+        <a class="btn btn-ghost" href="#contact" data-magnetic data-ripple>
+          <span class="btn-label">Prefer to talk first?</span>
+        </a>
+      </div>
+    </section>
+
+    
+    <section class="section sandbox" id="sandbox">
+      <div class="sandbox-inner">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow slabo-13px-regular"><span class="eyebrow-num">05</span>Creative Sandbox</p>
+          <h2 class="section-title caacupe-one-regular" data-split>Live Physics &amp; Light.</h2>
+          <p class="section-sub slabo-13px-regular" data-reveal>
+            An interactive generative-tech sandbox built in pure Canvas 2D. Explore real-time node attraction, force fields, harmonic spring damping and particle topology.
+          </p>
+        </div>
+
+        <div class="sandbox-stage-wrap" data-reveal>
+          <canvas id="sandbox-canvas" aria-label="Interactive particle physics canvas"></canvas>
+          <div class="sandbox-dock glass">
+            <div class="sandbox-controls-left">
+              <div class="sandbox-ctrl-group">
+                <span class="sandbox-ctrl-label">Mode</span>
+                <select class="sandbox-select" id="sb-visual-mode" aria-label="Visual Mode">
+                  <option value="constellation">Constellation</option>
+                  <option value="quantum">Quantum Flux</option>
+                  <option value="neural">Neural Synapse</option>
+                </select>
+              </div>
+              <div class="sandbox-ctrl-group">
+                <span class="sandbox-ctrl-label">Mouse</span>
+                <button class="sandbox-btn" id="sb-force-btn" type="button" aria-label="Toggle mouse attraction or repulsion">
+                  <span id="sb-force-label">Attract</span>
+                </button>
+              </div>
+              <div class="sandbox-ctrl-group">
+                <button class="sandbox-btn" id="sb-lines-btn" type="button" aria-label="Toggle connection lines">
+                  Lines: <span id="sb-lines-label">On</span>
+                </button>
+              </div>
+            </div>
+            <div class="sandbox-controls-right">
+              <button class="sandbox-btn" id="sb-play-btn" type="button" aria-label="Pause or resume simulation">
+                <span id="sb-play-label">Pause</span>
+              </button>
+              <button class="sandbox-btn" id="sb-reset-btn" type="button" aria-label="Reset particle physics">
+                Reset
+              </button>
+              <div class="sandbox-fps-badge" id="sb-fps" aria-live="off" title="Frames per second">60 FPS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section contact" id="contact">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow slabo-13px-regular"><span class="eyebrow-num">06</span>Contact</p>
+        <h2 class="section-title caacupe-one-regular" data-split>Let's build something impossible.</h2>
+        <p class="section-sub slabo-13px-regular" data-reveal>
+          A project, a role, or just a wild idea — my inbox is open and my calendar is quick.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <form class="contact-form glass" id="contact-form" novalidate data-reveal>
+          <div class="field">
+            <label class="slabo-13px-regular" for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Ada Lovelace" required>
+            <p class="field-error slabo-13px-regular" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="slabo-13px-regular" for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="ada@analytical.engine" required>
+            <p class="field-error slabo-13px-regular" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="slabo-13px-regular" for="cf-msg">What are we building?</label>
+            <textarea id="cf-msg" name="message" rows="5" placeholder="Tell me about the idea, the timeline, the vibe…" required></textarea>
+            <p class="field-error slabo-13px-regular" aria-live="polite"></p>
+          </div>
+          <button class="btn btn-primary btn-send" type="submit" data-magnetic data-ripple>
+            <span class="btn-label">Send message</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <aside class="contact-side">
+          <div class="email-card glass" data-reveal style="--i:1">
+            <p class="email-label slabo-13px-regular">Prefer email directly?</p>
+            <div class="email-row">
+              <a class="email-link caacupe-one-regular js-dyn-email-link" data-dyn-field="email" href="mailto:hello@arshitgautam.dev">hello@<wbr>arshitgautam.dev</a>
+              <button class="copy-btn js-copy-email-btn" type="button" data-action="copy-email" data-copy="hello@arshitgautam.dev" aria-label="Copy email address" data-ripple>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="socials glass" data-reveal style="--i:2">
+            <p class="email-label slabo-13px-regular">Elsewhere</p>
+            <ul class="social-list" id="dyn-social-list">
+              
+              <li><a class="social-link slabo-13px-regular" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+              <li><a class="social-link slabo-13px-regular" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+              <li><a class="social-link slabo-13px-regular" href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+              <li><a class="social-link slabo-13px-regular" href="https://dribbble.com/" target="_blank" rel="noopener noreferrer">Dribbble <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="footer">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="marquee-track footer-word-track">
+        <span class="footer-word caacupe-one-regular">ARSHIT GAUTAM&nbsp;·&nbsp;</span>
+        <span class="footer-word caacupe-one-regular">ARSHIT GAUTAM&nbsp;·&nbsp;</span>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <div class="footer-bar-inner">
+        <p class="slabo-13px-regular">© <span id="footer-year">2026</span> Arshit Gautam — crafted in pure HTML, CSS &amp; JS.</p>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a class="top-link slabo-13px-regular" href="#home">Back to top
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </a>
+          
+          <a
+            class="open-admin-btn slabo-13px-regular"
+            href="admin.html"
+            aria-label="Open admin panel"
+            tabindex="-1"
+            title="Admin"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Open Admin
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  
+  <div class="project-modal-backdrop" id="project-details-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="project-modal glass">
+      <button class="modal-close-icon-btn" id="project-modal-close" type="button" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="project-modal-eyebrow">
+        <span class="project-modal-status" id="modal-project-status">Shipped</span>
+        <span class="project-modal-year" id="modal-project-year">2026</span>
+      </div>
+      <h2 class="project-modal-title caacupe-one-regular" id="modal-project-title">Project Title</h2>
+      <p class="project-modal-short slabo-13px-regular" id="modal-project-short">Short summary of the project architecture and goals.</p>
+      <ul class="project-modal-tags" id="modal-project-tags" aria-label="Technologies used"></ul>
+      <div class="project-modal-body" id="modal-project-sections">
+        
+      </div>
+      <div class="project-modal-actions">
+        <a class="btn btn-primary" id="modal-project-live" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="btn-label">View Live Project</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a class="btn btn-ghost" id="modal-project-github" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="btn-label">Source Code</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <button class="btn btn-ghost" id="modal-project-close-btn" type="button" style="margin-left:auto;">
+          <span class="btn-label">Close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="cmd-palette-backdrop" id="command-palette-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-palette glass">
+      <div class="cmd-search-wrap">
+        <span class="cmd-search-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input class="cmd-search-input" id="cmd-search-input" type="search" placeholder="Type a command or jump to section…" autocomplete="off" spellcheck="false">
+        <span class="cmd-shortcut-tag">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox">
+        
+      </div>
+      <div class="cmd-footer">
+        <div class="cmd-footer-keys">
+          <span><kbd class="cmd-shortcut-tag">↑</kbd><kbd class="cmd-shortcut-tag">↓</kbd> Navigate</span>
+          <span><kbd class="cmd-shortcut-tag">↵</kbd> Select</span>
+          <span><kbd class="cmd-shortcut-tag">ESC</kbd> Close</span>
+        </div>
+        <span>Portfolio 2.0 Command System</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

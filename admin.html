@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Arshit Gautam Portfolio</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caacupe+One&family=Slabo+13px&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+
+<div id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+  <div class="login-card glass">
+    <div class="login-lock" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </div>
+    <h1 class="login-title caacupe" id="login-title">Admin Access</h1>
+    <p class="login-subtitle slabo">Arshit Gautam · Portfolio CMS</p>
+
+    <div class="login-pw-wrap">
+      <input
+        type="password"
+        id="login-password"
+        autocomplete="current-password"
+        placeholder="Enter admin password"
+        aria-label="Admin password"
+      >
+      <button class="login-eye-btn" id="login-eye" type="button" aria-label="Toggle password visibility">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+
+    <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+
+    <button class="login-btn" id="login-submit" type="button">
+      <span class="login-spinner" aria-hidden="true"></span>
+      <span class="login-btn-text">Sign In</span>
+    </button>
+  </div>
+</div>
+
+
+<div id="admin-app">
+
+  
+  <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-orb">AG</div>
+      <span class="sidebar-logo-text caacupe">ARSHIT GAUTAM</span>
+      <span class="sidebar-logo-badge">ADMIN</span>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Admin sections">
+      <div class="sidebar-section">
+        <p class="sidebar-section-label">Overview</p>
+        <button class="sidebar-link is-active" data-panel="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-section-label">Content</p>
+        <button class="sidebar-link" data-panel="projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Projects
+        </button>
+        <button class="sidebar-link" data-panel="skills">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Skills
+        </button>
+        <button class="sidebar-link" data-panel="articles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Articles
+        </button>
+        <button class="sidebar-link" data-panel="stats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Portfolio Stats
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-section-label">Identity</p>
+        <button class="sidebar-link" data-panel="contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact Info
+        </button>
+        <button class="sidebar-link" data-panel="social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Social Links
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-section-label">System</p>
+        <button class="sidebar-link" data-panel="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+        <button class="sidebar-link sidebar-link-logout" data-logout aria-label="Sign out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">AG</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">Arshit Gautam</div>
+          <div class="sidebar-user-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  
+  <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+
+  
+  <main class="admin-main">
+    
+    <header class="admin-topbar">
+      <h2 class="topbar-title caacupe" id="topbar-title">Dashboard</h2>
+      <div class="topbar-actions">
+        
+        <div class="sb-monitor-badge" id="sb-monitor-badge" title="Supabase Database Connection Status">
+          <span class="sb-status-dot connecting" id="sb-status-dot"></span>
+          <span id="sb-status-text">Checking DB...</span>
+          <span class="sb-latency" id="sb-latency">--ms</span>
+        </div>
+
+        
+        <div id="demo-mode-flag" style="display:none; align-items:center; gap:6px; font-size:0.72rem; color:var(--faint); padding:4px 10px; border-radius:99px; background:rgba(255,200,80,0.08); border:1px solid rgba(255,200,80,0.2);">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16.5v.01"/></svg>
+          Demo mode — connect Supabase for real data
+        </div>
+        <span class="topbar-time" id="topbar-time"></span>
+        <a href="index.html" class="btn btn-ghost btn-sm" target="_blank" rel="noopener" title="Open portfolio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Portfolio
+        </a>
+        <button class="btn btn-ghost btn-sm" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </div>
+    </header>
+
+    
+    <div class="admin-content">
+
+      
+      <section class="admin-panel is-active" id="panel-dashboard">
+        <div class="panel-head">
+          <p class="panel-eyebrow">Overview</p>
+          <h2 class="panel-title caacupe">Dashboard</h2>
+          <p class="panel-sub slabo">Your portfolio at a glance.</p>
+        </div>
+        <div class="dash-cards" id="dash-cards">
+          
+        </div>
+        <div class="glass" style="border-radius:var(--radius-md);padding:22px;margin-top:8px;">
+          <p style="font-size:0.82rem;color:var(--faint);font-family:var(--font-ui);line-height:1.7;">
+            Welcome back, <strong style="color:var(--muted)">Arshit</strong>. Use the sidebar to manage your portfolio content.
+            Changes made here are reflected in real-time on your live portfolio via Supabase.
+          </p>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" data-panel="projects" onclick="document.querySelector('[data-panel=projects]').click()">Manage Projects</button>
+            <button class="btn btn-ghost btn-sm" data-panel="skills" onclick="document.querySelector('[data-panel=skills]').click()">Manage Skills</button>
+            <button class="btn btn-ghost btn-sm" data-panel="settings" onclick="document.querySelector('[data-panel=settings]').click()">Settings</button>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="admin-panel" id="panel-projects">
+        <div class="panel-head">
+          <p class="panel-eyebrow">Content Management</p>
+          <h2 class="panel-title caacupe">Projects</h2>
+          <p class="panel-sub slabo">Add, edit, reorder and manage your portfolio projects. Drag rows to reorder.</p>
+        </div>
+
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn btn-primary" id="add-project-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Project
+            </button>
+          </div>
+          <div class="toolbar-right">
+            <div class="toolbar-search">
+              <span class="toolbar-search-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
+              <input type="search" id="projects-search" placeholder="Search projects…" aria-label="Search projects">
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="project-form-container glass" id="project-form-container">
+          <div class="form-header">
+            <span class="form-header-title caacupe" id="project-form-title">Add Project</span>
+            <button class="action-btn" id="pf-cancel" aria-label="Close form">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div class="form-body">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="pf-name">Project Name *</label>
+                <input class="form-input" type="text" id="pf-name" placeholder="e.g. Aurora">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="pf-category">Category</label>
+                <select class="form-select" id="pf-category">
+                  <option value="Engineering">Engineering</option>
+                  <option value="Design">Design</option>
+                  <option value="Interactive">Interactive</option>
+                  <option value="Full-Stack">Full-Stack</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-field span-full">
+                <label class="form-label" for="pf-short-desc">Short Description</label>
+                <input class="form-input" type="text" id="pf-short-desc" placeholder="One-liner shown on portfolio cards">
+              </div>
+              <div class="form-field span-full">
+                <label class="form-label" for="pf-full-desc">Full Description</label>
+                <textarea class="form-textarea" id="pf-full-desc" rows="4" placeholder="Detailed description for case study…"></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="pf-project-url">Project URL</label>
+                <input class="form-input" type="url" id="pf-project-url" placeholder="https://…">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="pf-github-url">GitHub URL</label>
+                <input class="form-input" type="url" id="pf-github-url" placeholder="https://github.com/…">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="pf-image-url">Image URL</label>
+                <input class="form-input" type="url" id="pf-image-url" placeholder="https://…/image.jpg">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="pf-year">Year</label>
+                <input class="form-input" type="number" id="pf-year" min="2000" max="2099" placeholder="2025">
+              </div>
+              <div class="form-field span-full">
+                <label class="form-label">Technologies (press Enter or comma to add)</label>
+                <div class="tag-input-wrap" id="pf-tech-wrap"></div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="pf-display-order">Display Order</label>
+                <input class="form-input" type="number" id="pf-display-order" min="0" placeholder="1">
+              </div>
+              <div class="form-field" style="flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap;">
+                <label class="toggle-wrap" style="gap:8px;cursor:pointer;">
+                  <span class="form-label" style="margin:0">Featured</span>
+                  <label class="toggle">
+                    <input type="checkbox" id="pf-featured">
+                    <span class="toggle-track"></span>
+                    <span class="toggle-knob"></span>
+                  </label>
+                </label>
+                <label class="toggle-wrap" style="gap:8px;cursor:pointer;">
+                  <span class="form-label" style="margin:0">Enabled / Visible</span>
+                  <label class="toggle">
+                    <input type="checkbox" id="pf-enabled" checked>
+                    <span class="toggle-track"></span>
+                    <span class="toggle-knob"></span>
+                  </label>
+                </label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="pf-save">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Project
+              </button>
+              <button class="btn btn-ghost" id="pf-cancel-2" onclick="document.getElementById('pf-cancel').click()">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="admin-list" id="projects-list">
+          <div class="admin-loader"><div class="admin-loader-spin"></div>Loading projects…</div>
+        </div>
+      </section>
+
+      
+      <section class="admin-panel" id="panel-skills">
+        <div class="panel-head">
+          <p class="panel-eyebrow">Content Management</p>
+          <h2 class="panel-title caacupe">Skills</h2>
+          <p class="panel-sub slabo">Manage your skill set. Drag rows to reorder. Changes appear on the portfolio immediately.</p>
+        </div>
+
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn btn-primary" id="add-skill-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Skill
+            </button>
+          </div>
+          <div class="toolbar-right">
+            <div class="toolbar-search">
+              <span class="toolbar-search-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
+              <input type="search" id="skills-search" placeholder="Search skills…" aria-label="Search skills">
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="filter-chips">
+          <button class="filter-chip is-active skills-filter-chip" data-category="All">All</button>
+          <button class="filter-chip skills-filter-chip" data-category="Engineering">Engineering</button>
+          <button class="filter-chip skills-filter-chip" data-category="Interactive">Interactive</button>
+          <button class="filter-chip skills-filter-chip" data-category="Design">Design</button>
+          <button class="filter-chip skills-filter-chip" data-category="Backend">Backend</button>
+          <button class="filter-chip skills-filter-chip" data-category="Tools">Tools</button>
+          <button class="filter-chip skills-filter-chip" data-category="Other">Other</button>
+        </div>
+
+        
+        <div class="project-form-container glass" id="skill-form-container">
+          <div class="form-header">
+            <span class="form-header-title caacupe" id="skill-form-title">Add Skill</span>
+            <button class="action-btn" id="sf-cancel" aria-label="Close form">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div class="form-body">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="sf-name">Skill Name *</label>
+                <input class="form-input" type="text" id="sf-name" placeholder="e.g. JavaScript">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sf-category">Category</label>
+                <select class="form-select" id="sf-category">
+                  <option value="Engineering">Engineering</option>
+                  <option value="Interactive">Interactive</option>
+                  <option value="Design">Design</option>
+                  <option value="Backend">Backend</option>
+                  <option value="Frontend">Frontend</option>
+                  <option value="Tools">Tools</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sf-level">Proficiency Level (0–100)</label>
+                <input class="form-input" type="number" id="sf-level" min="0" max="100" placeholder="85">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sf-display-order">Display Order</label>
+                <input class="form-input" type="number" id="sf-display-order" min="0" placeholder="1">
+              </div>
+              <div class="form-field">
+                <label class="toggle-wrap" style="gap:8px;cursor:pointer;margin-top:22px;">
+                  <span class="form-label" style="margin:0">Enabled / Visible</span>
+                  <label class="toggle">
+                    <input type="checkbox" id="sf-enabled" checked>
+                    <span class="toggle-track"></span>
+                    <span class="toggle-knob"></span>
+                  </label>
+                </label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="sf-save">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Skill
+              </button>
+              <button class="btn btn-ghost" onclick="document.getElementById('sf-cancel').click()">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="admin-list" id="skills-list">
+          <div class="admin-loader"><div class="admin-loader-spin"></div>Loading skills…</div>
+        </div>
+      </section>
+
+      
+      <section class="admin-panel" id="panel-articles">
+        <div class="panel-head">
+          <p class="panel-eyebrow">Content Management</p>
+          <h2 class="panel-title caacupe">Articles &amp; Case Studies</h2>
+          <p class="panel-sub slabo">Create and curate technical writings, architectural insights, and deep-dive case studies.</p>
+        </div>
+
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn btn-primary" id="add-article-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Article
+            </button>
+          </div>
+        </div>
+
+        
+        <div class="form-section glass" id="article-form-wrap" style="display:none;">
+          <div class="form-section-head">
+            <h3 class="form-section-title caacupe" id="article-form-title">Add Article</h3>
+            <button class="form-close-btn" id="art-cancel" aria-label="Cancel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="form-grid">
+            <input type="hidden" id="art-id">
+            <div class="form-field">
+              <label class="form-label" for="art-title">Title *</label>
+              <input class="form-input" type="text" id="art-title" placeholder="Engineering High-FPS Visual Interfaces in 2026">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="art-slug">Slug *</label>
+              <input class="form-input" type="text" id="art-slug" placeholder="engineering-high-fps-visual-interfaces">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="art-category">Category</label>
+              <select class="form-select" id="art-category">
+                <option value="engineering">Engineering</option>
+                <option value="creative-tech">Creative Tech</option>
+                <option value="architecture">Architecture</option>
+                <option value="experiments">Experiments</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="art-read-time">Read Time</label>
+              <input class="form-input" type="text" id="art-read-time" placeholder="5 min read">
+            </div>
+            <div class="form-field span-full">
+              <label class="form-label" for="art-excerpt">Excerpt / Summary</label>
+              <input class="form-input" type="text" id="art-excerpt" placeholder="A technical deep-dive into decoupling rendering cycles...">
+            </div>
+            <div class="form-field span-full">
+              <label class="form-label" for="art-content">Full Content (Markdown or HTML)</label>
+              <textarea class="form-textarea" id="art-content" rows="6" placeholder="Write full article content here..."></textarea>
+            </div>
+            <div class="form-field span-full">
+              <label class="form-label">Tags (press Enter or comma to add)</label>
+              <div class="tag-input-wrap" id="art-tags-wrap"></div>
+            </div>
+            <div class="form-field" style="flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap;">
+              <label class="toggle-wrap" style="gap:8px;cursor:pointer;">
+                <span class="form-label" style="margin:0">Published</span>
+                <label class="toggle">
+                  <input type="checkbox" id="art-published" checked>
+                  <span class="toggle-track"></span>
+                  <span class="toggle-knob"></span>
+                </label>
+              </label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="art-save">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Article
+            </button>
+            <button class="btn btn-ghost" onclick="document.getElementById('art-cancel').click()">Cancel</button>
+          </div>
+        </div>
+
+        
+        <div class="admin-list" id="articles-list">
+          <div class="admin-loader"><div class="admin-loader-spin"></div>Loading articles…</div>
+        </div>
+      </section>
+
+      
+      <section class="admin-panel" id="panel-stats">
+        <div class="panel-head">
+          <p class="panel-eyebrow">Portfolio Statistics</p>
+          <h2 class="panel-title caacupe">Stats</h2>
+          <p class="panel-sub slabo">Configure the numbers displayed in your About section. Each stat has live preview.</p>
+        </div>
+        <div class="stats-cards" id="stats-cards">
+          <div class="admin-loader"><div class="admin-loader-spin"></div>Loading stats…</div>
+        </div>
+      </section>
+
+      
+      <section class="admin-panel" id="panel-contact">
+        <div class="panel-head">
+          <p class="panel-eyebrow">Identity</p>
+          <h2 class="panel-title caacupe">Contact Information</h2>
+          <p class="panel-sub slabo">Update your contact details. The email is used in your contact section and copy button.</p>
+        </div>
+
+        <div class="form-section glass" id="contact-form-wrap">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="ci-email">Email Address *</label>
+              <input class="form-input" type="email" id="ci-email" placeholder="hello@arshitgautam.dev">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="ci-phone">Phone (optional)</label>
+              <input class="form-input" type="tel" id="ci-phone" placeholder="+91 …">
+            </div>
+            <div class="form-field span-full">
+              <label class="form-label" for="ci-heading">Section Heading</label>
+              <input class="form-input" type="text" id="ci-heading" placeholder="Let's build something impossible.">
+            </div>
+            <div class="form-field span-full">
+              <label class="form-label" for="ci-description">Section Description</label>
+              <textarea class="form-textarea" id="ci-description" rows="3" placeholder="A project, a role, or just a wild idea…"></textarea>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="ci-location">Location</label>
+              <input class="form-input" type="text" id="ci-location" placeholder="India, working worldwide">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="ci-availability">Availability Status</label>
+              <input class="form-input" type="text" id="ci-availability" placeholder="Open to freelance & full-time">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="contact-save-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Contact Info
+            </button>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="admin-panel" id="panel-social">
+        <div class="panel-head">
+          <p class="panel-eyebrow">Identity</p>
+          <h2 class="panel-title caacupe">Social Links</h2>
+          <p class="panel-sub slabo">Add, remove, and reorder your social platforms. Only enabled links appear on the portfolio.</p>
+        </div>
+
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn btn-primary" id="add-social-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Social Link
+            </button>
+          </div>
+        </div>
+
+        
+        <div class="project-form-container glass" id="social-form-container">
+          <div class="form-header">
+            <span class="form-header-title caacupe" id="social-form-title">Add Social Link</span>
+            <button class="action-btn" id="sl-cancel" aria-label="Close form">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div class="form-body">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="sl-platform">Platform Name *</label>
+                <input class="form-input" type="text" id="sl-platform" placeholder="e.g. GitHub, LinkedIn, Discord">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sl-display-name">Display Name</label>
+                <input class="form-input" type="text" id="sl-display-name" placeholder="e.g. GitHub, X / Twitter">
+              </div>
+              <div class="form-field span-full">
+                <label class="form-label" for="sl-url">URL *</label>
+                <input class="form-input" type="url" id="sl-url" placeholder="https://github.com/arshitgautam">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sl-username">Username / Handle</label>
+                <input class="form-input" type="text" id="sl-username" placeholder="@arshitgautam">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sl-display-order">Display Order</label>
+                <input class="form-input" type="number" id="sl-display-order" min="0" placeholder="1">
+              </div>
+              <div class="form-field">
+                <label class="toggle-wrap" style="gap:8px;cursor:pointer;margin-top:22px;">
+                  <span class="form-label" style="margin:0">Enabled</span>
+                  <label class="toggle">
+                    <input type="checkbox" id="sl-enabled" checked>
+                    <span class="toggle-track"></span>
+                    <span class="toggle-knob"></span>
+                  </label>
+                </label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="sl-save">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Link
+              </button>
+              <button class="btn btn-ghost" onclick="document.getElementById('sl-cancel').click()">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="admin-list" id="social-list">
+          <div class="admin-loader"><div class="admin-loader-spin"></div>Loading social links…</div>
+        </div>
+      </section>
+
+      
+      <section class="admin-panel" id="panel-settings">
+        <div class="panel-head">
+          <p class="panel-eyebrow">System</p>
+          <h2 class="panel-title caacupe">Settings</h2>
+          <p class="panel-sub slabo">Configure global portfolio settings. All changes are saved immediately to Supabase.</p>
+        </div>
+
+        <div class="settings-grid">
+
+          
+          <div class="settings-card glass">
+            <h3 class="settings-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              General
+            </h3>
+            <div class="settings-field">
+              <label class="settings-label" for="set-portfolio-name">Portfolio Name</label>
+              <input class="form-input" type="text" id="set-portfolio-name" data-setting="portfolio_name" placeholder="Arshit Gautam">
+            </div>
+            <div class="settings-field">
+              <label class="settings-label" for="set-portfolio-tagline">Tagline / Role</label>
+              <input class="form-input" type="text" id="set-portfolio-tagline" data-setting="portfolio_tagline" placeholder="Creative Developer & Designer">
+            </div>
+            <div class="settings-field">
+              <label class="settings-label" for="set-portfolio-desc">Portfolio Description</label>
+              <textarea class="form-textarea" id="set-portfolio-desc" data-setting="portfolio_description" rows="3" style="font-size:0.82rem;"></textarea>
+            </div>
+            <div class="form-actions" style="padding-top:14px;border-top:1px solid var(--line);margin-top:14px;">
+              <button class="btn btn-primary btn-sm" data-save-setting="portfolio_name">Save Name</button>
+              <button class="btn btn-ghost btn-sm" data-save-setting="portfolio_tagline">Save Tagline</button>
+              <button class="btn btn-ghost btn-sm" data-save-setting="portfolio_description">Save Description</button>
+            </div>
+          </div>
+
+          
+          <div class="settings-card glass">
+            <h3 class="settings-card-title">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px;"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              GitHub URL
+            </h3>
+            <div class="settings-field">
+              <label class="settings-label" for="set-github-url">GitHub Profile URL</label>
+              <input class="form-input" type="url" id="set-github-url" data-setting="github_url" placeholder="https://github.com/arshitgautam">
+              <span class="form-hint">Updated everywhere GitHub appears on the portfolio.</span>
+            </div>
+            <div class="form-actions" style="padding-top:14px;border-top:1px solid var(--line);margin-top:14px;">
+              <button class="btn btn-primary btn-sm" data-save-setting="github_url">Save GitHub URL</button>
+            </div>
+          </div>
+
+          
+          <div class="settings-card glass">
+            <h3 class="settings-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              Availability
+            </h3>
+            <div class="settings-field">
+              <label class="settings-label" for="set-availability">Status Badge Text</label>
+              <input class="form-input" type="text" id="set-availability" data-setting="availability_status" placeholder="Available for select projects">
+              <span class="form-hint">Shown in the hero section status chip.</span>
+            </div>
+            <div class="form-actions" style="padding-top:14px;border-top:1px solid var(--line);margin-top:14px;">
+              <button class="btn btn-primary btn-sm" data-save-setting="availability_status">Save Status</button>
+            </div>
+          </div>
+
+          
+          <div class="settings-card glass">
+            <h3 class="settings-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Resume / CV
+            </h3>
+            <div class="settings-field">
+              <label class="settings-label" for="set-resume-url">CV / Resume URL (optional)</label>
+              <input class="form-input" type="url" id="set-resume-url" data-setting="resume_url" placeholder="https://drive.google.com/…">
+              <span class="form-hint">Leave blank to use the generated text CV.</span>
+            </div>
+            <div class="form-actions" style="padding-top:14px;border-top:1px solid var(--line);margin-top:14px;">
+              <button class="btn btn-primary btn-sm" data-save-setting="resume_url">Save CV URL</button>
+            </div>
+          </div>
+
+          
+          <div class="settings-card glass" style="grid-column: 1 / -1; max-width: 520px;">
+            <h3 class="settings-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Change Admin Password
+            </h3>
+            <div class="settings-field">
+              <label class="settings-label" for="pw-new">New Password</label>
+              <input class="form-input" type="password" id="pw-new" autocomplete="new-password" placeholder="New password">
+              <div class="pw-strength"><div class="pw-strength-fill"></div></div>
+            </div>
+            <div class="settings-field">
+              <label class="settings-label" for="pw-confirm">Confirm New Password</label>
+              <input class="form-input" type="password" id="pw-confirm" autocomplete="new-password" placeholder="Repeat new password">
+            </div>
+            <div class="form-actions" style="padding-top:14px;border-top:1px solid var(--line);margin-top:14px;">
+              <button class="btn btn-primary btn-sm" id="change-pw-btn">Update Password</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal glass">
+    <button class="modal-close-btn" id="confirm-close" aria-label="Cancel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        <path d="M10 11v6M14 11v6"/>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+      </svg>
+    </div>
+    <h3 class="modal-title caacupe" id="confirm-title">Are you sure?</h3>
+    <p class="modal-desc slabo" id="confirm-message">This action cannot be undone.</p>
+    <div class="confirm-phrase-box" id="confirm-phrase-box" style="display:none;margin-top:14px;width:100%;">
+      <p class="confirm-phrase-prompt" style="font-size:0.75rem;color:var(--faint);margin-bottom:6px;">Type <strong class="confirm-phrase-target" id="confirm-target-phrase" style="color:var(--danger);letter-spacing:0.05em;">DELETE</strong> to confirm:</p>
+      <input class="confirm-phrase-input form-input" id="confirm-phrase-input" type="text" placeholder="Type confirmation phrase" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="font-family:monospace;font-size:0.8rem;text-align:center;">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirm-no">Cancel</button>
+      <button class="btn btn-danger" id="confirm-yes">Delete</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="admin-toasts" role="status" aria-live="polite"></div>
+
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

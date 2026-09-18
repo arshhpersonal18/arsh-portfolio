@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>404 — Lost in the glass · Arshit Gautam</title>
+  <meta name="description" content="Page not found — this one drifted out of the glass. Head back to Arshit Gautam's portfolio.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#060608">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caacupe+One&family=Slabo+13px&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-word">ARSHIT&nbsp;GAUTAM</span>
+      <span class="loader-bar"><span class="loader-bar-fill"></span></span>
+    </div>
+  </div>
+
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <div class="toasts" role="status" aria-live="polite"></div>
+
+  <header class="nav-shell">
+    <nav class="nav glass" aria-label="Primary">
+      <a class="nav-logo" href="index.html" aria-label="Arshit Gautam — home">
+        <span class="nav-logo-orb" aria-hidden="true"></span>
+        <span class="nav-logo-text">AG</span>
+      </a>
+      <a class="btn btn-primary btn-nav" href="index.html#contact" data-magnetic data-ripple>
+        <span class="btn-label">Hire me</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="nf" id="not-found">
+      <div class="nf-inner" data-parallax="0.06">
+        <p class="status-chip glass">
+          <span class="status-dot" aria-hidden="true"></span>
+          Error 404 — signal lost
+        </p>
+
+        <p class="nf-code caacupe-one-regular" aria-label="404">
+          <span>4</span><span>0</span><span>4</span>
+        </p>
+
+        <h1 class="nf-title caacupe-one-regular">This page drifted out of the glass.</h1>
+
+        <p class="nf-text slabo-13px-regular">
+          The address you followed doesn't exist — or melted. The bubbles you see
+          are real though: poke them, drag them, make ripples. Then let me guide you back.
+        </p>
+
+        <div class="nf-actions">
+          <a class="btn btn-primary" href="index.html" data-magnetic data-ripple>
+            <span class="btn-label">Take me home</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="index.html#projects" data-magnetic data-ripple>
+            <span class="btn-label">See the work instead</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nf-bubbles" aria-hidden="true">
+        <div class="bubble-anchor" style="--ax: 10%; --ay: 16%;">
+          <div class="bubble" data-bubble style="--size: 130px;"></div>
+        </div>
+        <div class="bubble-anchor" style="--ax: 82%; --ay: 24%;">
+          <div class="bubble" data-bubble style="--size: 170px;"></div>
+        </div>
+        <div class="bubble-anchor" style="--ax: 16%; --ay: 74%;">
+          <div class="bubble" data-bubble style="--size: 70px;"></div>
+        </div>
+        <div class="bubble-anchor" style="--ax: 78%; --ay: 72%;">
+          <div class="bubble" data-bubble style="--size: 96px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bar">
+      <p class="slabo-13px-regular">© <span id="footer-year">2026</span> Arshit Gautam — crafted in pure HTML, CSS &amp; JS.</p>
+      <a class="top-link slabo-13px-regular" href="index.html">Back to portfolio
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/background.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
