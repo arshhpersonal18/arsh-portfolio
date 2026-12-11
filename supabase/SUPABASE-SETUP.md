@@ -153,6 +153,29 @@ back — just run the init call again (or run `supabase/repair-admin.sql`).
 
 ---
 
+## Contact Form Submissions
+
+`schema.sql` also creates a `contact_messages` table with Row Level
+Security enabled and a policy that allows **anon INSERT only** (no
+SELECT/UPDATE/DELETE for the public):
+
+- The contact form (`contact.html`) inserts a row into `contact_messages`
+  using the public anon key.
+- If the insert fails (project missing, RLS blocked, network error), the
+  form falls back to opening your mail client with a pre-filled message —
+  nothing is ever silently lost.
+- To read submissions: Supabase Dashboard → Table Editor →
+  `contact_messages` (dashboard access bypasses RLS), or query with the
+  service_role key from a server.
+- Columns: `id`, `created_at`, `name`, `email`, `message`.
+
+> Note: if `config.js` points at a deleted/nonexistent Supabase project,
+> the dynamic content loader and the form insert both fail gracefully —
+> the site still renders its built-in static content and the mailto
+> fallback always works.
+
+---
+
 ## Changing the Admin Password
 
 In the Admin Panel, go to **Settings** → **Change Password**.

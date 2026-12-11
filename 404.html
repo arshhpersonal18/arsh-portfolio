@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caacupe+One&family=Slabo+13px&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caacupe+One&family=Slabo+13px&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -34,17 +34,42 @@
 
   <div class="toasts" role="status" aria-live="polite"></div>
 
-  <header class="nav-shell">
-    <nav class="nav glass" aria-label="Primary">
+  <header class="nav-shell" id="top">
+    <nav class="nav glass" id="site-nav" aria-label="Primary">
       <a class="nav-logo" href="index.html" aria-label="Arshit Gautam — home">
         <span class="nav-logo-orb" aria-hidden="true"></span>
         <span class="nav-logo-text">AG</span>
       </a>
-      <a class="btn btn-primary btn-nav" href="index.html#contact" data-magnetic data-ripple>
+      <ul class="nav-list" id="nav-list">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="work.html">Work</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="sandbox.html">Sandbox</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a class="btn btn-primary btn-nav" href="contact.html" data-magnetic data-ripple>
         <span class="btn-label">Hire me</span>
       </a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
     </nav>
   </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="sandbox.html">Sandbox</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary" href="contact.html" style="margin-top:14px;">Hire me</a>
+    </nav>
+  </div>
 
   <main id="main">
     <section class="nf" id="not-found">
@@ -70,7 +95,7 @@
             <span class="btn-label">Take me home</span>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/></svg>
           </a>
-          <a class="btn btn-ghost" href="index.html#projects" data-magnetic data-ripple>
+          <a class="btn btn-ghost" href="work.html" data-magnetic data-ripple>
             <span class="btn-label">See the work instead</span>
           </a>
         </div>
@@ -102,6 +127,7 @@
     </div>
   </footer>
 
+  <script src="js/config.js"></script>
   <script src="js/background.js"></script>
   <script src="js/app.js"></script>
 </body>

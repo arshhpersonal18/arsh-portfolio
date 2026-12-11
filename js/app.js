@@ -19,10 +19,18 @@
   if (reduced) {
     root.classList.add('loaded');
   } else {
-    const arrive = () => setTimeout(() => root.classList.add('loaded'), 500);
-    if (document.readyState === 'complete') arrive();
-    else addEventListener('load', arrive, { once: true });
-    setTimeout(() => root.classList.add('loaded'), 2600); 
+    // Intro loader: once per browser session, not on every page navigation.
+    let seen = false;
+    try { seen = sessionStorage.getItem('portfolio_seen') === '1'; } catch (_) {}
+    if (seen) {
+      root.classList.add('loaded');
+    } else {
+      try { sessionStorage.setItem('portfolio_seen', '1'); } catch (_) {}
+      const arrive = () => setTimeout(() => root.classList.add('loaded'), 500);
+      if (document.readyState === 'complete') arrive();
+      else addEventListener('load', arrive, { once: true });
+      setTimeout(() => root.classList.add('loaded'), 2600);
+    }
   }
 
   
@@ -132,7 +140,9 @@
   const pill = $('.nav-pill');
   const burger = $('#burger');
   const mobileMenu = $('#mobile-menu');
-  let activeLink = navLinks[0] || null;
+
+  // Multipage: the current page's link carries aria-current="page" in the HTML.
+  const activeLink = navLinks.find((a) => a.hasAttribute('aria-current')) || navLinks[0] || null;
 
   function movePill() {
     const navCollapsed = matchMedia('(max-width: 860px)').matches;
@@ -141,21 +151,6 @@
     pill.style.transform = 'translateY(-50%) translateX(' + activeLink.offsetLeft + 'px) scaleX(1)';
     pill.classList.add('is-set');
   }
-
-  function activateSection(id) {
-    let match = null;
-    navLinks.forEach((a) => {
-      const isIt = a.hash === '#' + id;
-      if (isIt) { a.setAttribute('aria-current', 'true'); match = a; }
-      else a.removeAttribute('aria-current');
-    });
-    if (match) { activeLink = match; movePill(); }
-  }
-
-  const nio = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) activateSection(e.target.id);
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  $$('main section[id]').forEach((s) => nio.observe(s));
 
   document.fonts && document.fonts.ready.then(() => { movePill(); measure(); });
   addEventListener('resize', () => { movePill(); measure(); }, { passive: true });
@@ -442,7 +437,7 @@
       input.addEventListener('input', () => setError(input, ''));
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = $('#cf-name'), email = $('#cf-email'), msg = $('#cf-msg');
       let bad = null;
@@ -460,19 +455,54 @@
       const btn = $('.btn-send', form);
       btn.classList.add('sending');
       btn.disabled = true;
-      const firstName = name.value.trim().split(' ')[0]; 
+      const firstName = name.value.trim().split(' ')[0];
+      const payload = { name: name.value.trim(), email: email.value.trim(), message: msg.value.trim() };
 
-      setTimeout(() => {
-        btn.classList.remove('sending');
-        btn.disabled = false;
+      // 1) Try the database first (contact_messages table + anon insert policy).
+      let delivered = false;
+      const cfg = window.PORTFOLIO_CONFIG || {};
+      if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
+        try {
+          const res = await fetch(cfg.supabaseUrl + '/rest/v1/contact_messages', {
+            method: 'POST',
+            headers: {
+              'apikey': cfg.supabaseAnonKey,
+              'Authorization': 'Bearer ' + cfg.supabaseAnonKey,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal',
+            },
+            body: JSON.stringify(payload),
+          });
+          delivered = res.ok;
+        } catch (_) { delivered = false; }
+      }
+
+      btn.classList.remove('sending');
+      btn.disabled = false;
+
+      if (delivered) {
         form.reset();
         showToast({
           type: 'success',
-          title: 'Message on its way',
+          title: 'Message received',
           message: 'Thanks, ' + firstName + ' — I usually reply within 24 hours.',
           duration: 5200,
         });
-      }, 1400);
+        return;
+      }
+
+      // 2) Fallback: hand the message to the visitor's mail app, prefilled.
+      const emailLink = document.querySelector('.js-dyn-email-link');
+      const to = ((emailLink && emailLink.getAttribute('href')) || '').replace(/^mailto:/, '') || 'hello@arshitgautam.dev';
+      const subject = encodeURIComponent('Portfolio enquiry — ' + payload.name);
+      const body = encodeURIComponent(payload.message + '\n\n— ' + payload.name + '\n' + payload.email);
+      window.location.href = 'mailto:' + to + '?subject=' + subject + '&body=' + body;
+      showToast({
+        type: 'info',
+        title: 'Opening your mail app',
+        message: 'The message is prefilled — press send and it lands in my inbox.',
+        duration: 5600,
+      });
     });
   }
 
@@ -554,8 +584,8 @@
       challenges: 'Handling rapid score inputs during high-stress live sports events while guaranteeing zero state corruption and zero interface stutter.',
       solutions: 'Architected an event-sourced match state machine with immutable score snapshots and instant local recovery pipelines.',
       takeaways: 'Streamlined input layouts and tactile keyboard shortcuts drastically reduce operator error in live data collection apps.',
-      liveUrl: 'https://arshitgautam.dev',
-      githubUrl: 'https://github.com/'
+      liveUrl: '',
+      githubUrl: ''
     },
     'satyasetu': {
       title: 'SatyaSetu',
@@ -573,8 +603,8 @@
       challenges: 'Delivering authoritative content gracefully to users on low-powered mobile devices over unstable 2G/3G connections.',
       solutions: 'Adopted zero-dependency vanilla CSS architecture, semantic DOM structuring, and asynchronous font hydration with system font fallbacks.',
       takeaways: 'Accessibility and performance are two sides of the same coin; building for constraints yields an exceptional experience for all users.',
-      liveUrl: 'https://arshitgautam.dev',
-      githubUrl: 'https://github.com/'
+      liveUrl: '',
+      githubUrl: ''
     },
     'moviebox': {
       title: 'MovieBox',
@@ -592,8 +622,8 @@
       challenges: 'Preventing cumulative layout shift (CLS) and managing image loading latency across hundreds of third-party movie poster assets.',
       solutions: 'Implemented intrinsic aspect-ratio wrappers with glassmorphic skeleton shimmer loaders and responsive srcset image negotiation.',
       takeaways: 'Optimistic UI rendering combined with smooth skeleton placeholders creates the psychological perception of zero-latency loading.',
-      liveUrl: 'https://arshitgautam.dev',
-      githubUrl: 'https://github.com/'
+      liveUrl: '',
+      githubUrl: ''
     },
     'gameshub': {
       title: 'GamesHUB',
@@ -611,8 +641,8 @@
       challenges: 'Maintaining 60fps rendering while displaying multiple glass-filtered surfaces with complex backdrop filters.',
       solutions: 'Utilized layered semi-transparent alpha tints and hardware-accelerated CSS transforms rather than deeply nested backdrop-blur filters.',
       takeaways: 'Visual polish must be backed by strict performance profiling; controlled subtlety beats aggressive GPU-heavy effects every time.',
-      liveUrl: 'https://arshitgautam.dev',
-      githubUrl: 'https://github.com/'
+      liveUrl: '',
+      githubUrl: ''
     },
     'a-invoice': {
       title: 'A-invoice',
@@ -630,8 +660,8 @@
       challenges: 'Handling precision currency math in JavaScript floating-point arithmetic while ensuring crisp print document exports.',
       solutions: 'Built an integer-cents fixed-point calculation helper and created a dedicated print media stylesheet that strips interactive chrome.',
       takeaways: 'Business tools feel exponentially more enjoyable when designed with the care, speed, and feedback of consumer products.',
-      liveUrl: 'https://arshitgautam.dev',
-      githubUrl: 'https://github.com/'
+      liveUrl: '',
+      githubUrl: ''
     },
     'soundbox': {
       title: 'SoundBox',
@@ -649,8 +679,8 @@
       challenges: 'Synchronizing interactive scrubbers and elapsed time displays with audio buffer events without creating jitter or UI lockups.',
       solutions: 'Separated audio time updates from visual rendering using an interpolated requestAnimationFrame progress loop with Web Audio API nodes.',
       takeaways: 'Audio-visual synchronization creates deep immersion; decoupling media logic from visual rendering preserves high frame rates.',
-      liveUrl: 'https://arshitgautam.dev',
-      githubUrl: 'https://github.com/'
+      liveUrl: '',
+      githubUrl: ''
     }
   };
 
@@ -672,8 +702,8 @@
       challenges: 'Engineering constraints and responsiveness.',
       solutions: 'Tailored vanilla web solutions and clean architecture.',
       takeaways: 'Key technical insights and practical experience.',
-      liveUrl: 'https://arshitgautam.dev',
-      githubUrl: 'https://github.com/'
+      liveUrl: '',
+      githubUrl: ''
     };
 
     $('#modal-project-title').textContent = data.title;
@@ -704,8 +734,19 @@
 
     const liveBtn = $('#modal-project-live');
     const gitBtn = $('#modal-project-github');
-    if (liveBtn) liveBtn.href = data.liveUrl || '#contact';
-    if (gitBtn) gitBtn.href = data.githubUrl || 'https://github.com/';
+    // Only surface action links that point somewhere real — no placeholder URLs.
+    const realUrl = (u) => !!u && u !== '#' &&
+      !/^https?:\/\/(www\.)?(arshitgautam\.dev|github\.com)\/?$/i.test(u);
+    if (liveBtn) {
+      const u = data.liveUrl || '';
+      liveBtn.style.display = realUrl(u) ? '' : 'none';
+      if (realUrl(u)) liveBtn.href = u;
+    }
+    if (gitBtn) {
+      const u = data.githubUrl || '';
+      gitBtn.style.display = realUrl(u) ? '' : 'none';
+      if (realUrl(u)) gitBtn.href = u;
+    }
 
     projectModalBackdrop.classList.add('is-open');
     document.body.style.overflow = 'hidden';
@@ -783,7 +824,7 @@
     if (!target) return;
     const navH = 72;
     const top = target.getBoundingClientRect().top + window.scrollY;
-    
+
     const offset = id === 'projects' ? top : Math.max(0, top - navH);
     window.scrollTo({
       top: offset,
@@ -792,15 +833,59 @@
     if (history.pushState) history.pushState(null, '', '#' + id);
   }
 
+  /* Multipage navigation — scroll when the target is on this page,
+     otherwise jump to the page (with an optional section hash). */
+  const PAGES = {
+    home:    { file: 'index.html' },
+    work:    { file: 'work.html',    hash: 'projects' },
+    about:   { file: 'about.html' },
+    sandbox: { file: 'sandbox.html' },
+    contact: { file: 'contact.html' },
+  };
+
+  function currentPageFile() {
+    const path = decodeURIComponent(location.pathname.split('/').pop() || '');
+    return path || 'index.html';
+  }
+
+  function goPage(key) {
+    const p = PAGES[key];
+    if (!p) return;
+    if (currentPageFile() === p.file) {
+      if (p.hash && document.getElementById(p.hash)) scrollToTarget(p.hash);
+      else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    } else {
+      location.href = p.file + (p.hash ? '#' + p.hash : '');
+    }
+  }
+  window.goPage = goPage;
+
   
   document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link || link.getAttribute('href') === '#') return;
-    const hash = link.getAttribute('href').slice(1);
-    const target = document.getElementById(hash);
-    if (target) {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+
+    // Same-page anchor: smooth scroll.
+    if (href.charAt(0) === '#') {
+      const target = document.getElementById(href.slice(1));
+      if (target) {
+        e.preventDefault();
+        scrollToTarget(href.slice(1));
+        if (document.body.classList.contains('menu-open')) setMenu(false);
+      }
+      return;
+    }
+
+    // Same-page file link (e.g. "Work" while already on work.html): scroll, don't reload.
+    const hashIdx = href.indexOf('#');
+    const file = hashIdx === -1 ? href : href.slice(0, hashIdx);
+    const hash = hashIdx === -1 ? '' : href.slice(hashIdx + 1);
+    if (file === currentPageFile()) {
       e.preventDefault();
-      scrollToTarget(hash);
+      if (hash && document.getElementById(hash)) scrollToTarget(hash);
+      else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
       if (document.body.classList.contains('menu-open')) setMenu(false);
     }
   });
@@ -1074,24 +1159,33 @@
     if (!paletteBackdrop || !searchInput || !resultsContainer) return;
 
     const COMMANDS = [
-      { id: 'nav-home', label: 'Go to Home', group: 'Navigation', icon: '<path d="M3 11l9-8 9 8M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/>', action: () => scrollToTarget('home') },
-      { id: 'nav-about', label: 'Go to About', group: 'Navigation', icon: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', action: () => scrollToTarget('about') },
-      { id: 'nav-skills', label: 'Go to Skills', group: 'Navigation', icon: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>', action: () => scrollToTarget('skills') },
-      { id: 'nav-work', label: 'Go to Selected Work', group: 'Navigation', icon: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>', action: () => scrollToTarget('projects') },
-      { id: 'nav-timeline', label: 'Go to Timeline / Resume', group: 'Navigation', icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>', action: () => scrollToTarget('resume') },
-      { id: 'nav-sandbox', label: 'Go to Creative Sandbox', group: 'Navigation', icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/>', action: () => scrollToTarget('sandbox') },
-      { id: 'nav-contact', label: 'Go to Contact', group: 'Navigation', icon: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>', action: () => scrollToTarget('contact') },
+      { id: 'nav-home', label: 'Go to Home', group: 'Navigation', icon: '<path d="M3 11l9-8 9 8M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/>', action: () => goPage('home') },
+      { id: 'nav-work', label: 'Go to Selected Work', group: 'Navigation', icon: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>', action: () => goPage('work') },
+      { id: 'nav-about', label: 'Go to About & Skills', group: 'Navigation', icon: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', action: () => goPage('about') },
+      { id: 'nav-sandbox', label: 'Go to Creative Sandbox', group: 'Navigation', icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/>', action: () => goPage('sandbox') },
+      { id: 'nav-contact', label: 'Go to Contact', group: 'Navigation', icon: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>', action: () => goPage('contact') },
 
-      { id: 'act-copy-email', label: 'Copy Email Address', group: 'Actions', icon: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>', action: () => {
+      { id: 'act-copy-email', label: 'Copy Email Address', group: 'Actions', icon: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>', action: async () => {
         const btn = document.querySelector('.js-copy-email-btn');
-        if (btn) btn.click();
+        if (btn) { btn.click(); return; }
+        const link = document.querySelector('.js-dyn-email-link');
+        const email = ((link && link.getAttribute('href')) || '').replace(/^mailto:/, '') || 'hello@arshitgautam.dev';
+        try {
+          await navigator.clipboard.writeText(email);
+          showToast({ type: 'success', title: 'Copied', message: email + ' is on your clipboard.' });
+        } catch (_) {
+          showToast({ type: 'error', title: 'Couldn\u2019t copy', message: 'Your browser blocked it — the address is on the contact page.' });
+        }
       }},
-      { id: 'act-open-email', label: 'Send Email (hello@arshitgautam.dev)', group: 'Actions', icon: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>', action: () => {
-        window.location.href = 'mailto:hello@arshitgautam.dev';
+      { id: 'act-open-email', label: 'Send Email', group: 'Actions', icon: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>', action: () => {
+        const link = document.querySelector('.js-dyn-email-link');
+        const email = ((link && link.getAttribute('href')) || '').replace(/^mailto:/, '') || 'hello@arshitgautam.dev';
+        window.location.href = 'mailto:' + email;
       }},
       { id: 'act-download-cv', label: 'Download Resume / CV', group: 'Actions', icon: '<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>', action: () => {
         const btn = document.querySelector('[data-cv]');
         if (btn) btn.click();
+        else location.href = 'about.html';
       }},
       { id: 'act-perf', label: 'Toggle Performance Mode', group: 'Preferences', icon: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>', action: () => {
         if (window.togglePerformanceMode) window.togglePerformanceMode();
@@ -1239,12 +1333,11 @@
 
     if (now - gPrefixTime < 1000) {
       const k = e.key.toLowerCase();
-      if (k === 'h') { e.preventDefault(); scrollToTarget('home'); }
-      else if (k === 'p') { e.preventDefault(); scrollToTarget('projects'); }
-      else if (k === 's') { e.preventDefault(); scrollToTarget('skills'); }
-      else if (k === 'r') { e.preventDefault(); scrollToTarget('resume'); }
-      else if (k === 'b' || k === 'x') { e.preventDefault(); scrollToTarget('sandbox'); }
-      else if (k === 'c') { e.preventDefault(); scrollToTarget('contact'); }
+      if (k === 'h') { e.preventDefault(); goPage('home'); }
+      else if (k === 'w' || k === 'p') { e.preventDefault(); goPage('work'); }
+      else if (k === 'a') { e.preventDefault(); goPage('about'); }
+      else if (k === 's' || k === 'x') { e.preventDefault(); goPage('sandbox'); }
+      else if (k === 'c') { e.preventDefault(); goPage('contact'); }
       gPrefixTime = 0;
     }
   });
@@ -1345,57 +1438,68 @@
   }
 
   
+  function projectCardHtml(p, i) {
+    const desc = p.short_desc || p.full_desc || '';
+    const tags = (p.technologies || []).map(t => `<li>${esc(t)}</li>`).join('');
+    const rawUrl = p.project_url || p.github_url || '';
+    const url = /^https?:\/\/(www\.)?(arshitgautam\.dev|github\.com)\/?$/i.test(rawUrl) ? '' : rawUrl;
+    const projectId = p.slug || (p.name || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const category = (p.category || 'other').toLowerCase();
+
+    // Register the case study so the modal can open for this project.
+    if (window.PORTFOLIO_CASE_STUDIES) {
+      window.PORTFOLIO_CASE_STUDIES[projectId] = {
+        title: p.name,
+        category: category,
+        year: p.year || '2026',
+        status: p.status || 'Shipped',
+        short: desc,
+        tags: p.technologies || ['Engineering'],
+        features: p.features || [desc],
+        challenges: p.challenges || 'Architectural performance optimization and clean responsiveness.',
+        solutions: p.solutions || 'Engineered modular components with robust state handling.',
+        takeaways: p.takeaways || 'Precision craft and performance-first architecture elevate user engagement.',
+        liveUrl: p.project_url || '',
+        githubUrl: p.github_url || ''
+      };
+    }
+
+    const link = url
+      ? `<a class="project-link slabo-13px-regular" href="${esc(url)}" target="_blank" rel="noopener noreferrer">View project ${arrowSvg}</a>`
+      : `<button class="project-link slabo-13px-regular" type="button" data-open-project="${esc(projectId)}">View case study ${arrowSvg}</button>`;
+
+    return `<article class="project-card glass" data-category="${esc(category)}" data-project-id="${esc(projectId)}" tabindex="0">
+      <span class="project-index caacupe-one-regular" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+      <div class="project-body">
+        <p class="project-year slabo-13px-regular">${esc(p.year || '')}</p>
+        <h3 class="project-title caacupe-one-regular">${esc(p.name)}</h3>
+        <p class="project-desc slabo-13px-regular">${esc(desc)}</p>
+        <ul class="project-tags slabo-13px-regular" aria-label="Technologies">${tags}</ul>
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.25rem;">
+          ${link}
+          ${url ? `<button class="project-link slabo-13px-regular" type="button" data-open-project="${esc(projectId)}" style="background:none;border:none;padding:0;cursor:pointer;color:var(--faint);">Deep dive →</button>` : ''}
+        </div>
+      </div>
+    </article>`;
+  }
+
   function renderProjects(projects) {
     const track = document.querySelector('#projects .pin-track');
     if (!track || !projects.length) return;
-    const cards = projects.map((p, i) => {
-      const desc = p.short_desc || p.full_desc || '';
-      const tags = (p.technologies || []).map(t => `<li>${esc(t)}</li>`).join('');
-      const url = p.project_url || p.github_url || '';
-      const projectId = p.slug || (p.name || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      const category = (p.category || 'other').toLowerCase();
-
-      
-      if (window.PORTFOLIO_CASE_STUDIES) {
-        window.PORTFOLIO_CASE_STUDIES[projectId] = {
-          title: p.name,
-          category: category,
-          year: p.year || '2026',
-          status: p.status || 'Shipped',
-          short: desc,
-          tags: p.technologies || ['Engineering'],
-          features: p.features || [desc],
-          challenges: p.challenges || 'Architectural performance optimization and clean responsiveness.',
-          solutions: p.solutions || 'Engineered modular components with robust state handling.',
-          takeaways: p.takeaways || 'Precision craft and performance-first architecture elevate user engagement.',
-          liveUrl: p.project_url || '#contact',
-          githubUrl: p.github_url || 'https://github.com/'
-        };
-      }
-
-      const link = url
-        ? `<a class="project-link slabo-13px-regular" href="${esc(url)}" target="_blank" rel="noopener noreferrer">View project ${arrowSvg}</a>`
-        : `<a class="project-link slabo-13px-regular" href="#contact" data-case-link data-open-project="${esc(projectId)}">View case study ${arrowSvg}</a>`;
-
-      return `<article class="project-card glass" data-category="${esc(category)}" data-project-id="${esc(projectId)}" tabindex="0">
-        <span class="project-index caacupe-one-regular" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-        <div class="project-body">
-          <p class="project-year slabo-13px-regular">${esc(p.year || '')}</p>
-          <h3 class="project-title caacupe-one-regular">${esc(p.name)}</h3>
-          <p class="project-desc slabo-13px-regular">${esc(desc)}</p>
-          <ul class="project-tags slabo-13px-regular" aria-label="Technologies">${tags}</ul>
-          <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.25rem;">
-            ${link}
-            <button class="project-link slabo-13px-regular" type="button" data-open-project="${esc(projectId)}" style="background:none;border:none;padding:0;cursor:pointer;color:var(--faint);">Deep dive →</button>
-          </div>
-        </div>
-      </article>`;
-    });
+    const cards = projects.map(projectCardHtml);
     cards.push(`<div class="project-end">
       <p class="project-end-title caacupe-one-regular">Next: your project?</p>
-      <a class="btn btn-primary" href="#contact" data-ripple><span class="btn-label">Start a conversation</span></a>
+      <a class="btn btn-primary" href="contact.html" data-ripple><span class="btn-label">Start a conversation</span></a>
     </div>`);
     track.innerHTML = cards.join('');
+  }
+
+  function renderFeatured(projects) {
+    const grid = document.querySelector('#featured-work .work-grid');
+    if (!grid || !projects.length) return;
+    const featured = projects.filter((p) => p.featured);
+    const picked = (featured.length ? featured : projects).slice(0, 3);
+    grid.innerHTML = picked.map(projectCardHtml).join('');
   }
 
   
@@ -1451,7 +1555,8 @@
     ]);
 
     
-    if (projects && projects.length) renderProjects(projects);
+    // Render into whichever containers exist on the current page.
+    if (projects && projects.length) { renderProjects(projects); renderFeatured(projects); }
     if (skills && skills.length) renderSkills(skills);
 
     

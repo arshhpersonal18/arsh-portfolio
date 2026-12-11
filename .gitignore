@@ -1,0 +1,14 @@
+# Secrets & QA artifacts — never commit
+.qa/
+*.secret
+*secret*.txt
+session-token*.txt
+firebase-debug.log
+firebase-debug.*.log
+
+# Local env / tooling
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+supabase/.temp/

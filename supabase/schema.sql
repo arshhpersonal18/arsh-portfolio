@@ -161,6 +161,17 @@ SELECT * FROM (VALUES
 WHERE NOT EXISTS (SELECT 1 FROM social_links);
 
 -- ─────────────────────────────────────────────────────────
+-- 6b. CONTACT MESSAGES (public form submissions)
+-- ─────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name       TEXT NOT NULL,
+  email      TEXT NOT NULL,
+  message    TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ─────────────────────────────────────────────────────────
 -- 7. SITE SETTINGS
 -- ─────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS site_settings (
@@ -238,6 +249,7 @@ ALTER TABLE contact_info       ENABLE ROW LEVEL SECURITY;
 ALTER TABLE social_links       ENABLE ROW LEVEL SECURITY;
 ALTER TABLE site_settings      ENABLE ROW LEVEL SECURITY;
 ALTER TABLE articles           ENABLE ROW LEVEL SECURITY;
+ALTER TABLE contact_messages   ENABLE ROW LEVEL SECURITY;
 
 -- PUBLIC READ policies (portfolio website can read data without login)
 CREATE POLICY "public_read_projects"        ON projects        FOR SELECT USING (enabled = TRUE);
@@ -247,6 +259,10 @@ CREATE POLICY "public_read_contact_info"    ON contact_info    FOR SELECT USING 
 CREATE POLICY "public_read_social_links"    ON social_links    FOR SELECT USING (enabled = TRUE);
 CREATE POLICY "public_read_site_settings"  ON site_settings   FOR SELECT USING (TRUE);
 CREATE POLICY "public_read_articles"       ON articles        FOR SELECT USING (published = TRUE);
+
+-- contact_messages: anyone may submit, only the service role may read
+-- (the admin Edge Function / dashboard uses service role, so messages stay private).
+CREATE POLICY "anon_insert_contact_messages" ON contact_messages FOR INSERT WITH CHECK (TRUE);
 
 -- ADMIN WRITE policies — admin sessions validated via Edge Function
 -- The Edge Function uses the service_role key for writes, bypassing RLS.
